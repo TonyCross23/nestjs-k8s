@@ -106,7 +106,7 @@ docker --context default tag nest-neon-crud:local tonycross23/nest-crud:1.0.0
 
 ## 5. Laptop — Source code နဲ့ manifests ကို GitHub တင်ရန်
 
-GitHub မှာ empty repository ဖန်တီးပါ။ အောက်က `YOUR_GITHUB_NAME` ကို ကိုယ့်နာမည်နဲ့ အစားထိုးပါ။ Docker Hub username နဲ့ တူဖို့ မလိုပါ။
+GitHub repository က [TonyCross23/nestjs-k8s](https://github.com/TonyCross23/nestjs-k8s) ဖြစ်ပါတယ်။ လက်ရှိ default branch က `master` ပါ။
 
 ```sh
 git status
@@ -131,7 +131,7 @@ git commit -m "Configure Docker Hub image and k3s deployment"
 `origin` မရှိသေးရင်သာ အောက်က command run ပါ။ ရှိပြီးသား remote မှန်ရင် မပြောင်းပါနဲ့။
 
 ```sh
-git remote add origin https://github.com/YOUR_GITHUB_NAME/nest-crud.git
+git remote add origin https://github.com/TonyCross23/nestjs-k8s.git
 ```
 
 ပြီးရင် လက်ရှိ branch ကို push ပါ။
@@ -187,11 +187,11 @@ sudo env K3S_URL=https://192.168.11.201:6443 \
 
 ### 6.4 Server 2 — Project ကူးပြီး nodes သတ်မှတ်ရန်
 
-GitHub URL အစစ်နဲ့ clone ပါ။ Server 2 မှာ `git` မရှိသေးရင် package manager နဲ့ တင်ပါ။
+Server 2 မှာ အောက်က repository ကို clone ပါ။ `git` မရှိသေးရင် package manager နဲ့ တင်ပါ။
 
 ```sh
-git clone https://github.com/YOUR_GITHUB_NAME/nest-crud.git
-cd nest-crud
+git clone https://github.com/TonyCross23/nestjs-k8s.git
+cd nestjs-k8s
 sudo kubectl get nodes -o wide
 sudo kubectl label nodes products-primary products-standby products-api=enabled --overwrite
 ```
